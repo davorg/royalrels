@@ -1,5 +1,9 @@
 id,name,parent,parent2,monarch,gender,birth,death
 alfred,Alfred the Great,,,1,m,c849,899
+richnorm1,"Richard I, Duke of Normandy",,,0,m,c932,996
+richnorm2,"Richard II, Duke of Normandy",richnorm1,,0,m,c963,1026
+emmanorm,Emma of Normandy,richnorm1,,0,f,c985,1052
+robertnorm,"Robert I, Duke of Normandy",richnorm2,,0,m,c1000,1035
 edeld,Edward the Elder,alfred,,1,m,c874,924
 athelstan,Æthelstan,edeld,,1,m,c894,939
 aelfthryth,Ælfthryth of Wessex,alfred,,0,f,c877,929
@@ -17,7 +21,7 @@ edmiron,Edmund Ironside,aethred,,1,m,c990,1016
 cnut,Cnut the Great,,,1,m,c990,1035
 harold1,Harold Harefoot,cnut,,1,m,c1015,1040
 harthacnut,Harthacnut,cnut,,1,m,c1016,1042
-edconf,Edward the Confessor,aethred,,1,m,c1003,1066
+edconf,Edward the Confessor,aethred,emmanorm,1,m,c1003,1066
 harold2,Harold Godwinson,,,1,m,c1022,1066
 bald4fl,"Baldwin IV, Count of Flanders",arnulf2,,0,m,c980,1035
 edexile,Edward the Exile,edmiron,,0,m,c1016,1057
@@ -25,7 +29,7 @@ bald5fl,"Baldwin V, Count of Flanders",bald4fl,,0,m,c1012,1067
 margwes,Margaret of Wessex,edexile,,0,f,c1045,1093
 matflanders,Matilda of Flanders,bald5fl,,0,f,c1031,1083
 matscot,Matilda of Scotland,margwes,,0,f,c1080,1118
-will1,William I,,,1,m,c1028,1087
+will1,William I,robertnorm,,1,m,c1028,1087
 will2,William II,will1,,1,m,c1057,1100
 hen1,Henry I,will1,matflanders,1,m,c1068,1135
 adela,Adela of Normandy,will1,,0,f,c1067,1137

@@ -7,6 +7,7 @@ use File::Copy qw(copy);
 use File::Spec;
 use File::Temp qw(tempdir);
 use FindBin;
+use JSON qw(decode_json);
 
 my $root = "$FindBin::Bin/..";
 my $dir = tempdir(CLEANUP => 1);
@@ -46,6 +47,29 @@ generate(1);
 my $original = read_file('docs/data.js');
 my $original_version = version();
 is($original_version, sha256_hex($original), 'URL contains the generated data hash');
+
+my ($rels_json, $people_json) = $original =~ /\Avar rels = (.*?);\s+var people = (.*?);\s+var monarchs = /s
+  or die 'Generated data has an unexpected format';
+my $rels = decode_json($rels_json);
+my $people = decode_json($people_json);
+is($people->{edconf}{parent}, 'aethred', 'Edward retains his paternal ancestry');
+is($people->{edconf}{parent2}, 'emmanorm', 'Emma is Edward’s mother');
+is($people->{emmanorm}{parent}, 'richnorm1', 'Richard I is Emma’s father');
+is($people->{richnorm2}{parent}, 'richnorm1', 'Richard I is Richard II’s father');
+is($people->{robertnorm}{parent}, 'richnorm2', 'Richard II is Robert’s father');
+is($people->{will1}{parent}, 'robertnorm', 'Robert is William’s father');
+
+my @edward_path = qw(richnorm1 emmanorm edconf);
+my @william_path = qw(richnorm1 richnorm2 robertnorm will1);
+for my $pair (
+  ['edconf', 'will1', \@edward_path, \@william_path],
+  ['will1', 'edconf', \@william_path, \@edward_path],
+) {
+  my ($from, $to, $from_path, $to_path) = @$pair;
+  is($rels->{$from}{$to}{rel}, 'First cousin once removed', "$from and $to are first cousins once removed");
+  is($rels->{$from}{$to}{mrca}, 'richnorm1', "$from and $to share Richard I");
+  is_deeply($rels->{$from}{$to}{ancestors}, [$from_path, $to_path], "$from to $to has the expected ancestor paths");
+}
 
 generate(2);
 is(read_file('docs/data.js'), $original, 'identical input produces identical data across hash seeds');
