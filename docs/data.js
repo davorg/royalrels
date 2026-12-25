@@ -26315,27 +26315,20 @@ var rels = {
       "hen1" : {
          "ancestors" : [
             [
-               "alfred",
-               "edeld",
-               "edm1",
-               "edgar",
-               "aethred",
+               "richnorm1",
+               "emmanorm",
                "edconf"
             ],
             [
-               "alfred",
-               "aelfthryth",
-               "arnulf1",
-               "bald3fl",
-               "arnulf2",
-               "bald4fl",
-               "bald5fl",
-               "matflanders",
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
                "hen1"
             ]
          ],
-         "mrca" : "alfred",
-         "rel" : "Fourth cousin three times removed"
+         "mrca" : "richnorm1",
+         "rel" : "First cousin twice removed"
       },
       "hen2" : {
          "ancestors" : [
@@ -26859,6 +26852,25 @@ var rels = {
          "mrca" : "aethred",
          "rel" : "13 x great uncle"
       },
+      "stephen" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ],
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
+               "adela",
+               "stephen"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin three times removed"
+      },
       "victoria" : {
          "ancestors" : [
             [
@@ -26899,6 +26911,41 @@ var rels = {
          ],
          "mrca" : "aethred",
          "rel" : "26 x great uncle"
+      },
+      "will1" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ],
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin once removed"
+      },
+      "will2" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ],
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
+               "will2"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin twice removed"
       },
       "will3" : {
          "ancestors" : [
@@ -47700,27 +47747,20 @@ var rels = {
       "edconf" : {
          "ancestors" : [
             [
-               "alfred",
-               "aelfthryth",
-               "arnulf1",
-               "bald3fl",
-               "arnulf2",
-               "bald4fl",
-               "bald5fl",
-               "matflanders",
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
                "hen1"
             ],
             [
-               "alfred",
-               "edeld",
-               "edm1",
-               "edgar",
-               "aethred",
+               "richnorm1",
+               "emmanorm",
                "edconf"
             ]
          ],
-         "mrca" : "alfred",
-         "rel" : "Fourth cousin three times removed"
+         "mrca" : "richnorm1",
+         "rel" : "First cousin twice removed"
       },
       "edeld" : {
          "ancestors" : [
@@ -74499,6 +74539,25 @@ var rels = {
          "mrca" : "will1",
          "rel" : "First cousin twenty-six times removed"
       },
+      "edconf" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
+               "adela",
+               "stephen"
+            ],
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin three times removed"
+      },
       "eliz1" : {
          "ancestors" : [
             [
@@ -77392,6 +77451,23 @@ var rels = {
          "mrca" : "will1",
          "rel" : "26 x great grandfather"
       },
+      "edconf" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1"
+            ],
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin once removed"
+      },
       "eliz1" : {
          "ancestors" : [
             [
@@ -78625,6 +78701,24 @@ var rels = {
          ],
          "mrca" : "will1",
          "rel" : "26 x great uncle"
+      },
+      "edconf" : {
+         "ancestors" : [
+            [
+               "richnorm1",
+               "richnorm2",
+               "robertnorm",
+               "will1",
+               "will2"
+            ],
+            [
+               "richnorm1",
+               "emmanorm",
+               "edconf"
+            ]
+         ],
+         "mrca" : "richnorm1",
+         "rel" : "First cousin twice removed"
       },
       "eliz1" : {
          "ancestors" : [
@@ -82860,7 +82954,7 @@ var people = {
       "monarch" : "1",
       "name" : "Edward the Confessor",
       "parent" : "aethred",
-      "parent2" : null
+      "parent2" : "emmanorm"
    },
    "edeld" : {
       "birth" : "c874",
@@ -82960,6 +83054,16 @@ var people = {
       "monarch" : "0",
       "name" : "Elizabeth of York",
       "parent" : "ed4",
+      "parent2" : null
+   },
+   "emmanorm" : {
+      "birth" : "c985",
+      "death" : null,
+      "gender" : "f",
+      "id" : "emmanorm",
+      "monarch" : "0",
+      "name" : "Emma of Normandy",
+      "parent" : "richnorm1",
       "parent2" : null
    },
    "franbran" : {
@@ -83392,6 +83496,36 @@ var people = {
       "parent" : "cecnev",
       "parent2" : null
    },
+   "richnorm1" : {
+      "birth" : "c932",
+      "death" : null,
+      "gender" : "m",
+      "id" : "richnorm1",
+      "monarch" : "0",
+      "name" : "Richard I, Duke of Normandy",
+      "parent" : null,
+      "parent2" : null
+   },
+   "richnorm2" : {
+      "birth" : "c963",
+      "death" : null,
+      "gender" : "m",
+      "id" : "richnorm2",
+      "monarch" : "0",
+      "name" : "Richard II, Duke of Normandy",
+      "parent" : "richnorm1",
+      "parent2" : null
+   },
+   "robertnorm" : {
+      "birth" : "c1000",
+      "death" : null,
+      "gender" : "m",
+      "id" : "robertnorm",
+      "monarch" : "0",
+      "name" : "Robert I, Duke of Normandy",
+      "parent" : "richnorm2",
+      "parent2" : null
+   },
    "sophia" : {
       "birth" : "1630",
       "death" : null,
@@ -83439,7 +83573,7 @@ var people = {
       "id" : "will1",
       "monarch" : "1",
       "name" : "William I",
-      "parent" : null,
+      "parent" : "robertnorm",
       "parent2" : null
    },
    "will2" : {
