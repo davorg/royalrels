@@ -10,6 +10,7 @@ use feature 'say';
 
 use Text::ParseWords;
 use JSON;
+use Digest::SHA;
 
 use Genealogy::Relationship;
 use Person;
@@ -81,7 +82,7 @@ for my $m1 (@monarchs) {
   }
 }
 
-my $json = JSON->new->pretty;
+my $json = JSON->new->pretty->canonical;
 
 open my $rel_fh, '>', 'docs/data.js' or die $!;
 
@@ -89,3 +90,19 @@ say $rel_fh 'var rels = ', $json->encode(\%rels) . ';';
 say $rel_fh "\n";
 say $rel_fh 'var people = ', $json->encode({ map { $_ => $people{$_}->as_hashref } keys %people }) . ';';
 say $rel_fh 'var monarchs = ', $json->encode([ map { $people{$_}->id } @monarchs ]) . ';';
+close $rel_fh or die $!;
+
+open my $data_fh, '<:raw', 'docs/data.js' or die $!;
+my $version = Digest::SHA->new(256)->addfile($data_fh)->hexdigest;
+close $data_fh or die $!;
+
+open my $html_fh, '<', 'docs/index.html' or die $!;
+my $html = do { local $/; <$html_fh> };
+close $html_fh or die $!;
+
+my $replacements = $html =~ s{(<script src=")data\.js(?:\?v=[0-9a-f]+)?("></script>)}{$1data.js?v=$version$2}g;
+die "Expected exactly one data.js script tag in docs/index.html\n" unless $replacements == 1;
+
+open $html_fh, '>', 'docs/index.html' or die $!;
+print {$html_fh} $html or die $!;
+close $html_fh or die $!;

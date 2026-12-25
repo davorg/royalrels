@@ -38,7 +38,16 @@ After any change to `monarchs.csv` or `lib/Person.pm`, regenerate `docs/data.js`
 perl rels monarchs.csv
 ```
 
-Commit both the changed source file(s) and the updated `docs/data.js`.
+The generator also updates the `data.js` URL in `docs/index.html` with a
+content hash. Commit the changed source file(s), `docs/data.js`, and
+`docs/index.html` together so GitHub Pages deploys matching files.
+
+For returning visitors to receive updates promptly, configure the hosting and
+Cloudflare cache rules so HTML revalidates promptly (for example,
+`Cache-Control: no-cache`). Ensure any custom Cloudflare cache key includes the
+`v` query parameter for `data.js`. Check the live response headers and cache
+rules after deployment; these settings are not controlled by this repository.
+With these settings, updates do not require a routine Cloudflare cache purge.
 
 ## Part of the Line of Succession family
 
